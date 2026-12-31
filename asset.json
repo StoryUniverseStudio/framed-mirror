@@ -1,0 +1,129 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "framed-mirror",
+  "title": "Framed mirror",
+  "description": "An adjustable framed mirror for Blender, to hang over a door, screw to a wall or lean somewhere.",
+  "version": "1.0.0",
+  "type": "assembly",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/framed-mirror",
+  "tags": ["2000s", "bathroom", "bedroom", "door", "dorm", "frame", "glass", "mirror", "modern"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "recipes": ["Framed mirror.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Framed mirror",
+        "kind": "collection",
+        "file": "Framed mirror.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.356, "min": 0.15, "max": 1.5, "description": "Of the whole frame"},
+          {"name": "Height", "type": "number", "unit": "m", "default": 1.27, "min": 0.15, "max": 2.2, "description": "Of the whole frame"},
+          {
+            "name": "Frame width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0265,
+            "min": 0.012,
+            "max": 0.1,
+            "description": "Kept under about a third of the smaller side"
+          },
+          {"name": "Frame depth", "type": "number", "unit": "m", "default": 0.0135, "min": 0.012, "max": 0.05},
+          {
+            "name": "Finish",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 7,
+            "choices": ["White", "Black", "Silver", "Light oak laminate", "Brown oak laminate", "Light oak", "Honey oak", "Brown oak"],
+            "description": "0 White, 1 Black, 2 Silver, 3 Light oak laminate, 4 Brown oak laminate, 5 Light oak, 6 Honey oak, 7 Brown oak"
+          },
+          {
+            "name": "Bevel",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.04,
+            "description": "The slope round the edge of the glass"
+          },
+          {
+            "name": "Glass",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 1,
+            "choices": ["Clean", "Old and spotted"],
+            "description": "0 Clean, 1 Old and spotted"
+          },
+          {
+            "name": "Hung with",
+            "type": "integer",
+            "default": 0,
+            "min": 0,
+            "max": 2,
+            "choices": ["Hooks over a door", "Screws", "Nothing"],
+            "description": "0 Hooks over a door, 1 Screws, 2 Nothing"
+          },
+          {
+            "name": "Hook drop",
+            "type": "number",
+            "unit": "m",
+            "default": 0.08,
+            "min": 0.02,
+            "max": 0.6,
+            "description": "From the top of the door down to the frame"
+          },
+          {
+            "name": "Door thickness",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0445,
+            "min": 0.02,
+            "max": 0.08,
+            "description": "What the hooks go over"
+          },
+          {
+            "name": "Wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed edges and knocks on the frame"
+          },
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "open": {
+      "StoryUniverseStudio/laminate": "1.0.1",
+      "StoryUniverseStudio/metal-fastener": "1.1.0",
+      "StoryUniverseStudio/metal-strap": "1.4.0",
+      "StoryUniverseStudio/mirror-glass": "1.0.0",
+      "StoryUniverseStudio/mirror-pane": "1.0.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/sawn-board": "1.1.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.1",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    },
+    "build": {
+      "StoryUniverseStudio/asset-format": "1.7.2",
+      "StoryUniverseStudio/laminate": "1.0.1",
+      "StoryUniverseStudio/metal-fastener": "1.1.0",
+      "StoryUniverseStudio/metal-strap": "1.4.0",
+      "StoryUniverseStudio/mirror-glass": "1.0.0",
+      "StoryUniverseStudio/mirror-pane": "1.0.0",
+      "StoryUniverseStudio/plastic": "1.1.1",
+      "StoryUniverseStudio/powder-coat": "1.1.1",
+      "StoryUniverseStudio/sawn-board": "1.1.0",
+      "StoryUniverseStudio/wood-oak-varnished": "1.0.1",
+      "StoryUniverseStudio/zinc-plated-steel": "1.0.1"
+    }
+  }
+}

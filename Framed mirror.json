@@ -1,0 +1,422 @@
+{
+  "recipe": 1,
+  "name": "Framed mirror",
+  "size": 0.12,
+  "controls": [
+    {"name": "Width", "as": "W", "default": 0.356, "min": 0.15, "max": 1.5, "unit": "m", "about": "Of the whole frame"},
+    {"name": "Height", "as": "H", "default": 1.27, "min": 0.15, "max": 2.2, "unit": "m", "about": "Of the whole frame"},
+    {
+      "name": "Frame width",
+      "as": "RR",
+      "default": 0.0265,
+      "min": 0.012,
+      "max": 0.1,
+      "unit": "m",
+      "about": "Kept under about a third of the smaller side"
+    },
+    {"name": "Frame depth", "as": "P", "default": 0.0135, "min": 0.012, "max": 0.05, "unit": "m"},
+    {
+      "name": "Finish",
+      "as": "F",
+      "default": 0,
+      "min": 0,
+      "max": 7,
+      "choices": [
+        {"value": 0, "name": "White"},
+        {"value": 1, "name": "Black"},
+        {"value": 2, "name": "Silver"},
+        {"value": 3, "name": "Light oak laminate"},
+        {"value": 4, "name": "Brown oak laminate"},
+        {"value": 5, "name": "Light oak"},
+        {"value": 6, "name": "Honey oak"},
+        {"value": 7, "name": "Brown oak"}
+      ]
+    },
+    {"name": "Bevel", "as": "E", "default": 0.0, "min": 0, "max": 0.04, "unit": "m", "about": "The slope round the edge of the glass"},
+    {
+      "name": "Glass",
+      "as": "O",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "choices": [{"value": 0, "name": "Clean"}, {"value": 1, "name": "Old and spotted"}]
+    },
+    {
+      "name": "Hung with",
+      "as": "M",
+      "default": 0,
+      "min": 0,
+      "max": 2,
+      "choices": [{"value": 0, "name": "Hooks over a door"}, {"value": 1, "name": "Screws"}, {"value": 2, "name": "Nothing"}]
+    },
+    {"name": "Hook drop", "as": "G", "default": 0.08, "min": 0.02, "max": 0.6, "unit": "m", "about": "From the top of the door down to the frame"},
+    {"name": "Door thickness", "as": "T", "default": 0.0445, "min": 0.02, "max": 0.08, "unit": "m", "about": "What the hooks go over"},
+    {"name": "Wear", "as": "A", "default": 0.3, "min": 0, "max": 1, "unit": "share", "about": "Rubbed edges and knocks on the frame"}
+  ],
+  "worked_out": {"R": "=min(RR, min(W,H)*0.35)", "SB": "=0.0013 if M<1 else 0", "HX": "=W/2-0.07 if W>0.24 else W/4", "CUT": "=0.785398163"},
+  "uses": {
+    "laminate": "github:StoryUniverseStudio/laminate",
+    "metal-fastener": "github:StoryUniverseStudio/metal-fastener",
+    "metal-strap": "github:StoryUniverseStudio/metal-strap",
+    "mirror-glass": "github:StoryUniverseStudio/mirror-glass",
+    "mirror-pane": "github:StoryUniverseStudio/mirror-pane",
+    "plastic": "github:StoryUniverseStudio/plastic",
+    "powder-coat": "github:StoryUniverseStudio/powder-coat",
+    "sawn-board": "github:StoryUniverseStudio/sawn-board",
+    "wood-oak-varnished": "github:StoryUniverseStudio/wood-oak-varnished",
+    "zinc-plated-steel": "github:StoryUniverseStudio/zinc-plated-steel"
+  },
+  "parts": {
+    "Mirror pane": "mirror-pane/Mirror pane",
+    "Sawn board": "sawn-board/Sawn board",
+    "Metal strap": "metal-strap/Metal strap",
+    "Metal fastener": "metal-fastener/Metal fastener"
+  },
+  "materials": {
+    "Mirror glass": "mirror-glass/Mirror glass",
+    "Old mirror glass": "mirror-glass/Mirror glass",
+    "Glass edge": "mirror-glass/Mirror glass",
+    "Mirror backing": "mirror-glass/Mirror glass",
+    "White plastic": "plastic/Plastic",
+    "Black plastic": "plastic/Plastic",
+    "Silver plastic": "plastic/Plastic",
+    "Light oak laminate": "laminate/Laminate",
+    "Brown oak laminate": "laminate/Laminate",
+    "Brown edging": "laminate/Laminate",
+    "Light oak": "wood-oak-varnished/Varnished oak",
+    "Honey oak": "wood-oak-varnished/Varnished oak",
+    "Brown oak": "wood-oak-varnished/Varnished oak",
+    "Light oak end grain": "wood-oak-varnished/Varnished oak",
+    "Honey oak end grain": "wood-oak-varnished/Varnished oak",
+    "Brown oak end grain": "wood-oak-varnished/Varnished oak",
+    "White powder coat": "powder-coat/Powder coat",
+    "Zinc-plated steel": "zinc-plated-steel/Zinc-plated steel"
+  },
+  "pieces": [
+    {
+      "name": "glass",
+      "at": [0, "=-(P+SB)+0.004+0.003", 0],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Mirror pane",
+      "settings": {"Width": "=W-2*R+0.002", "Height": "=H-2*R+0.002", "Bevel": "=E"},
+      "materials": {"Mirror": {"choose": "=O", "from": ["Mirror glass", "Old mirror glass"]}, "Edge": "Glass edge", "Back": "Mirror backing"}
+    },
+    {
+      "name": "backing board",
+      "at": ["=-(W/2-R)", "=-0.0015-SB", 0],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {"Point spacing": 5, "Length 1": "=W-2*R", "Width": "=H-2*R", "Thickness": 0.003, "Edge radius": 0.0003, "Knocks": 0, "Seed": 9},
+      "materials": {"Wood": "Brown edging", "End grain": "Brown edging"}
+    },
+    {
+      "name": "frame top",
+      "at": ["=-(W-R)/2", "=-P/2-SB", "=(H-R)/2"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=W-R",
+        "Width": "=R",
+        "Thickness": "=P",
+        "Cut 1": "=CUT",
+        "Cut 2": "=CUT",
+        "Edge radius": 0.0012,
+        "Seed": 1,
+        "Edge wear": "=A",
+        "Knocks": "=A*0.4"
+      },
+      "materials": {
+        "Wood": {
+          "choose": "=F",
+          "from": ["White plastic", "Black plastic", "Silver plastic", "Light oak laminate", "Brown oak laminate", "Light oak", "Honey oak", "Brown oak"]
+        },
+        "End grain": {
+          "choose": "=F",
+          "from": [
+            "White plastic",
+            "Black plastic",
+            "Silver plastic",
+            "Light oak laminate",
+            "Brown oak laminate",
+            "Light oak end grain",
+            "Honey oak end grain",
+            "Brown oak end grain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "frame right side",
+      "at": ["=(W-R)/2", "=-P/2-SB", "=(H-R)/2"],
+      "x": [0, 0, -1],
+      "y": [1, 0, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=H-R",
+        "Width": "=R",
+        "Thickness": "=P",
+        "Cut 1": "=CUT",
+        "Cut 2": "=CUT",
+        "Edge radius": 0.0012,
+        "Seed": 2,
+        "Edge wear": "=A",
+        "Knocks": "=A*0.4"
+      },
+      "materials": {
+        "Wood": {
+          "choose": "=F",
+          "from": ["White plastic", "Black plastic", "Silver plastic", "Light oak laminate", "Brown oak laminate", "Light oak", "Honey oak", "Brown oak"]
+        },
+        "End grain": {
+          "choose": "=F",
+          "from": [
+            "White plastic",
+            "Black plastic",
+            "Silver plastic",
+            "Light oak laminate",
+            "Brown oak laminate",
+            "Light oak end grain",
+            "Honey oak end grain",
+            "Brown oak end grain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "frame bottom",
+      "at": ["=(W-R)/2", "=-P/2-SB", "=-(H-R)/2"],
+      "x": [-1, 0, 0],
+      "y": [0, 0, -1],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=W-R",
+        "Width": "=R",
+        "Thickness": "=P",
+        "Cut 1": "=CUT",
+        "Cut 2": "=CUT",
+        "Edge radius": 0.0012,
+        "Seed": 3,
+        "Edge wear": "=A",
+        "Knocks": "=A*0.4"
+      },
+      "materials": {
+        "Wood": {
+          "choose": "=F",
+          "from": ["White plastic", "Black plastic", "Silver plastic", "Light oak laminate", "Brown oak laminate", "Light oak", "Honey oak", "Brown oak"]
+        },
+        "End grain": {
+          "choose": "=F",
+          "from": [
+            "White plastic",
+            "Black plastic",
+            "Silver plastic",
+            "Light oak laminate",
+            "Brown oak laminate",
+            "Light oak end grain",
+            "Honey oak end grain",
+            "Brown oak end grain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "frame left side",
+      "at": ["=-(W-R)/2", "=-P/2-SB", "=-(H-R)/2"],
+      "x": [0, 0, 1],
+      "y": [-1, 0, 0],
+      "part": "Sawn board",
+      "settings": {
+        "Point spacing": 2,
+        "Length 1": "=H-R",
+        "Width": "=R",
+        "Thickness": "=P",
+        "Cut 1": "=CUT",
+        "Cut 2": "=CUT",
+        "Edge radius": 0.0012,
+        "Seed": 4,
+        "Edge wear": "=A",
+        "Knocks": "=A*0.4"
+      },
+      "materials": {
+        "Wood": {
+          "choose": "=F",
+          "from": ["White plastic", "Black plastic", "Silver plastic", "Light oak laminate", "Brown oak laminate", "Light oak", "Honey oak", "Brown oak"]
+        },
+        "End grain": {
+          "choose": "=F",
+          "from": [
+            "White plastic",
+            "Black plastic",
+            "Silver plastic",
+            "Light oak laminate",
+            "Brown oak laminate",
+            "Light oak end grain",
+            "Honey oak end grain",
+            "Brown oak end grain"
+          ]
+        }
+      }
+    },
+    {
+      "name": "left door hook",
+      "at": ["=-HX", "=T/2", "=H/2+G"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal strap",
+      "settings": {
+        "Length": "=T",
+        "Width": 0.019,
+        "Thickness": 0.0012,
+        "Edge radius": 0.0003,
+        "Arm 1": "=G+0.05",
+        "Arm 2": 0.032,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Bend radius": 0.0008,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 3
+      },
+      "materials": {"Metal": "White powder coat"},
+      "show": "=M<1"
+    },
+    {
+      "name": "right door hook",
+      "at": ["=HX", "=T/2", "=H/2+G"],
+      "x": [0, 1, 0],
+      "y": [-1, 0, 0],
+      "part": "Metal strap",
+      "settings": {
+        "Length": "=T",
+        "Width": 0.019,
+        "Thickness": 0.0012,
+        "Edge radius": 0.0003,
+        "Arm 1": "=G+0.05",
+        "Arm 2": 0.032,
+        "End 1": "Square",
+        "End 2": "Square",
+        "Bend radius": 0.0008,
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 3
+      },
+      "materials": {"Metal": "White powder coat"},
+      "show": "=M<1"
+    },
+    {
+      "name": "screw 1",
+      "at": ["=-1*(W/2-R/2)", "=-P-SB", "=1*(H/2-min(0.08, H*0.2))"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": "=P+0.02",
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0075,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 1
+      },
+      "materials": {"Metal": "Zinc-plated steel"},
+      "show": "=M==1"
+    },
+    {
+      "name": "screw 2",
+      "at": ["=1*(W/2-R/2)", "=-P-SB", "=1*(H/2-min(0.08, H*0.2))"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": "=P+0.02",
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0075,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 2
+      },
+      "materials": {"Metal": "Zinc-plated steel"},
+      "show": "=M==1"
+    },
+    {
+      "name": "screw 3",
+      "at": ["=-1*(W/2-R/2)", "=-P-SB", "=-1*(H/2-min(0.08, H*0.2))"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": "=P+0.02",
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0075,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 3
+      },
+      "materials": {"Metal": "Zinc-plated steel"},
+      "show": "=M==1"
+    },
+    {
+      "name": "screw 4",
+      "at": ["=1*(W/2-R/2)", "=-P-SB", "=-1*(H/2-min(0.08, H*0.2))"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Metal fastener",
+      "settings": {
+        "Length": "=P+0.02",
+        "Shaft width": 0.0035,
+        "Shaft shape": "Round",
+        "Taper": 0,
+        "End 1": "Domed",
+        "Size 1": 0.0075,
+        "Height 1": 0.0022,
+        "End 2": "Point",
+        "Unevenness": 0,
+        "Hammer marks": 0,
+        "Pitting": 0,
+        "Edge wear": "=A",
+        "Seed": 4
+      },
+      "materials": {"Metal": "Zinc-plated steel"},
+      "show": "=M==1"
+    }
+  ],
+  "ready_made": [
+    {"name": "Door mirror"},
+    {"name": "Wall mirror small", "settings": {"Width": 0.3, "Height": 0.4, "Finish": 4, "Hung with": 1}},
+    {
+      "name": "Wall mirror bevelled",
+      "settings": {"Width": 0.61, "Height": 0.91, "Frame width": 0.045, "Frame depth": 0.02, "Finish": 6, "Bevel": 0.025, "Hung with": 1}
+    },
+    {"name": "Old mirror", "settings": {"Width": 0.41, "Height": 0.56, "Frame width": 0.035, "Finish": 7, "Glass": 1, "Hung with": 2, "Wear": 0.7}}
+  ]
+}
